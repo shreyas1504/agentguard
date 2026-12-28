@@ -9,7 +9,7 @@ TASK ?=
 unexport TASK
 
 .DEFAULT_GOAL := help
-.PHONY: help setup setup-lab setup-app app serve serve-reproduce incident-reproduce site bench-release test test-root lint fmt gate reproduce reproduce-slow reproduce-fast reproduce-fast-experiments readme readme-check doctor clean hooks
+.PHONY: help setup setup-lab setup-app app serve serve-reproduce incident-reproduce site web web-data web-verify bench-release test test-root lint fmt gate reproduce reproduce-slow reproduce-fast reproduce-fast-experiments readme readme-check doctor clean hooks
 
 help:
 	@echo "setup        create .venv, install dev + product extras and the git hooks"
@@ -18,6 +18,9 @@ help:
 	@echo "app          run the Streamlit app (home page + Agent Checkout Arena)"
 	@echo "serve        run the scoring API (uvicorn api.app:app; REDIS_URL selects Redis)"
 	@echo "site         build the write-up (mkdocs --strict, into build/site) and check its links"
+	@echo "web          run the React website locally (frontend/, Vite dev server)"
+	@echo "web-data     regenerate the Arena scenarios the website replays (results/web/)"
+	@echo "web-verify   install, typecheck, test and build the website exactly as Vercel does"
 	@echo "bench-release package and verify AgentPay-Bench v1.0 into dist/"
 	@echo "test         run every test (root + product + lab)"
 	@echo "lint         ruff check + ruff format --check"
@@ -57,6 +60,15 @@ incident-reproduce:
 site:
 	$(PY) -m mkdocs build --strict
 	$(PY) scripts/check_links.py --built build/site
+
+web-data:
+	$(PY) -m scripts.web_arena --seed 42
+
+web:
+	cd frontend && npm ci --no-audit --no-fund && npm run dev
+
+web-verify:
+	cd frontend && npm ci --no-audit --no-fund && npm run verify
 
 bench-release:
 	$(PY) scripts/package_bench.py build --out dist/agentpay-bench

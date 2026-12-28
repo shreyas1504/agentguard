@@ -105,6 +105,7 @@ def compile_tasks() -> list[dict]:
             "launch2-gate",
             "launch3-gate",
             "launch4-gate",
+            "web-frontend",
         ]
     )
     for t in spec.T:
@@ -146,6 +147,8 @@ def compile_tasks() -> list[dict]:
                 gate["results"] = t["results"]
             if t.get("reproduce"):
                 gate["reproduce"] = t["reproduce"]
+            if t.get("commands"):
+                gate["commands"] = t["commands"]
             item["gate"] = gate
         else:
             area = AREA[owner]

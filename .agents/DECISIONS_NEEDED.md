@@ -132,3 +132,15 @@ so main stays green until then.
 2. `gh variable set PAGES_ENABLED --body true` (or Settings > Secrets and variables > Actions > Variables).
 3. Re-run the latest "pages" workflow on main (`gh workflow run pages.yml`). The site appears at
    https://shreyas1504.github.io/agentguard/ (the `site_url` in `mkdocs.yml`).
+
+## D-C-4 Create the Vercel project for the website  (from: cursor, status: open)
+Owner step: it needs your Vercel account, and I did not attempt it. The website is the React app in `frontend/`; the
+root `vercel.json` holds every build setting, so there is nothing to configure by hand. This replaces D-12 as the
+main deployment (the Streamlit app stays in the repository as a second front end, so D-12 is optional now).
+1. Sign in at https://vercel.com with GitHub (the free Hobby plan) and allow it to read `shreyas1504/agentguard`.
+2. Add New > Project > Import `shreyas1504/agentguard`. Keep the root directory as the repository root and the
+   framework preset as "Other". Add no environment variables.
+3. Deploy. Every push to `main` redeploys; every pull request gets a preview URL.
+4. Optional: Settings > Domains to pick a nicer `*.vercel.app` name (for example `agentguard-firewall.vercel.app`).
+5. Put the URL in this entry. I will check every page against the committed results and link it from `README.md`,
+   `site/index.md` and `CITATION.cff`.

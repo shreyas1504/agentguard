@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/web-frontend",
+  "claimed_at": 1798430934.327368,
+  "claims": 1,
+  "done_at": 1798432502.6475499,
+  "gate_attempts": 0,
+  "gate_sha": "3be8424554f155428d19f41279158863b8785d29",
+  "owner": "cursor",
+  "status": "done",
+  "task": "web-frontend",
+  "updated_at": 1798432502.647608
+}
