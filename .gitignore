@@ -44,3 +44,9 @@ dbt/logs/
 .agents/workers/
 .agents/logs/
 .pytest_tmp/
+
+# Website (frontend/): dependencies, build output and the results bundle made at build time
+frontend/node_modules/
+frontend/dist/
+frontend/public/data/
+.vercel/

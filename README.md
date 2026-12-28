@@ -36,6 +36,8 @@ ordering analyst alerts by expected loss catches only 1.4% more fraud dollars th
 simulation the ordering matters little until the queue is clearly overloaded
 ([`docs/preregistration/m5-queue.md`](docs/preregistration/m5-queue.md)).
 
+- Website (React, deployed on Vercel from `frontend/`): the Agent Checkout Arena, the fraud lab and every
+  results file with its provenance. Run it locally with `make web`; deployment steps in [`docs/deploy.md`](docs/deploy.md)
 - Product brief and pre-registered north star: [`docs/PRD.md`](docs/PRD.md)
 - Full build plan: [`docs/PLAN.md`](docs/PLAN.md)
 - Layout: `agentguard/` (the product), `fraudlab/` (the evidence base), `contracts/` (shared schemas)

@@ -1,5 +1,30 @@
 # Deploying the app (free hosts)
 
+## The website on Vercel (main deployment)
+
+The public website is the React app in `frontend/` (Vite, React, TypeScript, Tailwind). It is fully
+static: at build time `frontend/scripts/bundle-results.mjs` reads the committed `results/` folder
+into `frontend/public/data/results.json` (never committed), and every page renders from that file.
+The Agent Checkout Arena replays scenarios the real firewall decided when
+`results/web/arena_scenarios.json` was written (`make web-data`), so there is no server, no cold
+start, no database and no secret.
+
+1. Sign in at vercel.com with the GitHub account that can read the repository (the free Hobby plan).
+2. **Add New** > **Project** > import `shreyas1504/agentguard`.
+3. Leave the root directory as the repository root and the framework preset as **Other**: the root
+   `vercel.json` sets the install command, the build command (`cd frontend && npm run build`), the
+   output directory (`frontend/dist`) and the single-page-app rewrite. Add no environment variables.
+4. Deploy. Every push to `main` redeploys; pull requests get preview URLs.
+
+Locally: `make web` serves the site with hot reload, and `make web-verify` installs, typechecks,
+tests and builds it exactly as Vercel and CI do. After a rerun changes `results/`, the next build
+picks the new numbers up with no code change.
+
+Creating the Vercel project needs the owner's account, so it is a manual step, logged in
+`.agents/DECISIONS_NEEDED.md`. Record the URL there once it loads.
+
+## The Streamlit app (kept as a second front end)
+
 The Streamlit app (`app/Home.py` plus `app/pages/`) needs no backend, no database, no API key and no
 upload: the Agent Checkout Arena runs the real firewall in-process, and every other page reads the
 committed `results/` folder. Either free host below works; both put idle apps to sleep, which is why
