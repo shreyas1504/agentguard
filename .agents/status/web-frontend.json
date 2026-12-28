@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/web-frontend",
+  "claimed_at": 1798430934.327368,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "web-frontend",
+  "updated_at": 1798430934.327491
+}

@@ -2778,6 +2778,76 @@
       }
     },
     {
+      "id": "web-frontend",
+      "title": "React + TypeScript website on Vercel: landing, Agent Checkout Arena, lab pages, results explorer",
+      "owner": "cursor",
+      "launch": 5,
+      "depends_on": [
+        "launch4-gate"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "A static React + TypeScript site (Vite, Tailwind, Recharts) in frontend/, deployed on Vercel at $0. Lab and results pages read results/**/*.json at build time; the Arena replays scenarios the real firewall decided, written to a results envelope with provenance. The Streamlit app stays. Creating the Vercel project is an owner step logged in DECISIONS_NEEDED.",
+      "files": [
+        "frontend/**",
+        "vercel.json",
+        "scripts/web_arena.py",
+        "results/web/arena_scenarios.json",
+        "scripts/board_spec.py",
+        "scripts/build_board.py",
+        "Makefile",
+        ".github/workflows/**",
+        "docs/deploy.md",
+        "README.md",
+        ".gitignore"
+      ],
+      "acceptance": [
+        "python -m scripts.web_arena --seed 42 writes a valid results envelope: every attack type and variant plus benign shoppers, each payment with the firewall's decision, reason trace and layer states, no wall-clock values; two runs give the same hash.",
+        "The frontend's results bundle is generated from results/ at build time and skips gate records and artifacts like app/shell/results.py does.",
+        "The decision lab's TypeScript cut-offs equal fraudlab's action_thresholds on the cases recorded in the arena envelope.",
+        "No result-like number is hard-coded in frontend/src (gen_readme's rule).",
+        "npm run verify (typecheck, vitest, production build) passes; vercel.json serves the SPA from frontend/dist."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [
+        "results/web/arena_scenarios.json"
+      ],
+      "priority": 35,
+      "gate": {
+        "tests": [
+          "tests/root/web_frontend"
+        ],
+        "min_tests": 6,
+        "lint": [
+          "scripts",
+          "contracts",
+          "app",
+          "api",
+          "tests/root"
+        ],
+        "regression": [
+          "tests/root"
+        ],
+        "coverage": {
+          "paths": [
+            "scripts/web_arena.py"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/web/arena_scenarios.json"
+        ],
+        "reproduce": "{python} -m scripts.web_arena --seed 42",
+        "commands": [
+          [
+            "make",
+            "web-verify"
+          ]
+        ]
+      }
+    },
+    {
       "id": "prereg-m1-leaky-vs-honest",
       "title": "Pre-register m1-leaky-vs-honest",
       "owner": "cursor",
