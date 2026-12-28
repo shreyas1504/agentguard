@@ -4,7 +4,7 @@ type: dataset
 title: "AgentPay-Bench: a simulated benchmark of attacks on AI-agent payments"
 version: 1.0.0
 license: CC-BY-4.0
-repository-code: "https://github.com/shreyas1504/fraudsimulator"
+repository-code: "https://github.com/shreyas1504/agentguard"
 abstract: >-
   AgentPay-Bench is a seeded, simulated benchmark of AI shopping agents paying under a signed
   user intent, with seven attack types (prompt injection, mandate tampering, replay, hijacked

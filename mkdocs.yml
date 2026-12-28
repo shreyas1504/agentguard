@@ -1,8 +1,8 @@
 site_name: AgentGuard
 site_description: A fraud firewall and benchmark for AI-agent payments, with a pre-registered fraud lab behind it.
 site_author: Sai Shreyas Vyamajala
-site_url: https://shreyas1504.github.io/fraudsimulator/
-repo_url: https://github.com/shreyas1504/fraudsimulator
+site_url: https://shreyas1504.github.io/agentguard/
+repo_url: https://github.com/shreyas1504/agentguard
 edit_uri: ""
 copyright: Code Apache-2.0, text and data CC-BY-4.0. Simulated data only.
 

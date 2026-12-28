@@ -14,7 +14,7 @@ What the app needs at runtime:
 ## Streamlit Community Cloud
 
 1. Sign in at share.streamlit.io with the GitHub account that can read the repository.
-2. **Create app** > **Deploy a public app from GitHub**: repository `shreyas1504/fraudsimulator`,
+2. **Create app** > **Deploy a public app from GitHub**: repository `shreyas1504/agentguard`,
    branch `main`, main file path `app/Home.py`.
 3. Advanced settings: the newest Python the host offers. Leave secrets empty.
 4. Deploy. The host installs `app/requirements.txt` (it sits next to the main file) and starts

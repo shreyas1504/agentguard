@@ -88,5 +88,5 @@ The full list, with every missed key, is in the launch notes in `docs/launch/`.
 - [Threat model](threat-model.md): who attacks, how, and which experiment covers each threat.
 - [Lab notebook](lab-notebook.md): dated entries, dead ends included.
 - [Glossary](glossary.md) and [how to reproduce everything](reproduce.md).
-- Decision records: [docs/decisions](https://github.com/shreyas1504/fraudsimulator/tree/main/docs/decisions).
-  Pre-registrations: [docs/preregistration](https://github.com/shreyas1504/fraudsimulator/tree/main/docs/preregistration).
+- Decision records: [docs/decisions](https://github.com/shreyas1504/agentguard/tree/main/docs/decisions).
+  Pre-registrations: [docs/preregistration](https://github.com/shreyas1504/agentguard/tree/main/docs/preregistration).

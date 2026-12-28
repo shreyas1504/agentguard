@@ -24,7 +24,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_PREFIXES = tuple(
-    f"https://github.com/shreyas1504/fraudsimulator/{kind}/main/" for kind in ("blob", "tree")
+    f"https://github.com/shreyas1504/agentguard/{kind}/main/" for kind in ("blob", "tree")
 )
 SKIP_SCHEMES = ("mailto:", "javascript:", "data:")
 
@@ -52,7 +52,7 @@ def parse(path: Path) -> _Page:
 
 
 def base_path(repo: Path = ROOT) -> str:
-    """The URL path the site is served under (from mkdocs.yml `site_url`), e.g. `/fraudsimulator/`."""
+    """The URL path the site is served under (from mkdocs.yml `site_url`), e.g. `/agentguard/`."""
     cfg = repo / "mkdocs.yml"
     url = (yaml.safe_load(cfg.read_text()) or {}).get("site_url", "") if cfg.is_file() else ""
     path = urlsplit(url or "/").path or "/"

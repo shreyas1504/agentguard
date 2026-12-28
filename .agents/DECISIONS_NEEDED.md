@@ -5,7 +5,7 @@ Entry format: `## D-<A|B|C>-<n> <title>  (from: <who>, status: open|answered)` t
 IDs carry the worker letter (A = claude-a, B = claude-b, C = cursor); get the next one from main with
 `scripts/agent_next_id D <worker>`. D-1 to D-11 are the old numbering.
 
-## D-1 Rename the GitHub repository  (from: cursor, status: open)
+## D-1 Rename the GitHub repository  (from: cursor, status: closed: renamed to shreyas1504/agentguard (owner, 2026-12-27))
 The local project is renamed. The remote rename is yours to run (it was deliberately not executed):
 
     gh repo rename agentguard --repo shreyas1504/fraudsimulator --yes
@@ -105,7 +105,7 @@ I will check that every page renders with the banner and no "Could not read" err
 Owner step: it needs your Zenodo account, and I did not attempt it. Tag `v4.0` is pushed by the launch4-gate task.
 Zenodo archives a GitHub *release*, not a bare tag, and only releases made after the repository is switched on.
 1. Sign in at https://zenodo.org with GitHub (Log in, then "Log in with GitHub"), and authorise the Zenodo app.
-2. Open https://zenodo.org/account/settings/github/, click "Sync now", and switch on `shreyas1504/fraudsimulator`.
+2. Open https://zenodo.org/account/settings/github/, click "Sync now", and switch on `shreyas1504/agentguard`.
 3. Publish a release from the existing tag (your terminal): `gh release create v4.0 --verify-tag --title "AgentGuard v4.0 (launch 4)" --notes-file docs/launch/launch4.md`.
 4. Wait a few minutes. The DOI appears at https://zenodo.org/account/settings/github/ next to the repository, and on the
    new upload's page ("Versions" lists the concept DOI, which always resolves to the latest version).
@@ -131,5 +131,4 @@ so main stays green until then.
 1. Settings > Pages > Build and deployment > Source: "GitHub Actions".
 2. `gh variable set PAGES_ENABLED --body true` (or Settings > Secrets and variables > Actions > Variables).
 3. Re-run the latest "pages" workflow on main (`gh workflow run pages.yml`). The site appears at
-   https://shreyas1504.github.io/fraudsimulator/ (the `site_url` in `mkdocs.yml`; change it if the repository is
-   renamed, D-1).
+   https://shreyas1504.github.io/agentguard/ (the `site_url` in `mkdocs.yml`).

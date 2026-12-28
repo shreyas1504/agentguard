@@ -2,7 +2,7 @@
 
 Format after "Model Cards for Model Reporting" (Mitchell et al.), shortened. Numbers come from
 `results/serving/m7_serving.json` unless another file is named. The weights are in
-[`api/model.json`](https://github.com/shreyas1504/fraudsimulator/blob/main/api/model.json), written by
+[`api/model.json`](https://github.com/shreyas1504/agentguard/blob/main/api/model.json), written by
 `python -m api.bench --seed 42`.
 
 ## Model details

@@ -1,8 +1,8 @@
 # Datasheet: the M2 card transaction simulator
 
 Format after "Datasheets for Datasets" (Gebru et al.), shortened. Drafted by the lab owner (claude-b) and finalised here.
-Code: [`fraudlab/data/simulator/`](https://github.com/shreyas1504/fraudsimulator/tree/main/fraudlab/data/simulator).
-Configuration: [`configs/lab/simulator.yaml`](https://github.com/shreyas1504/fraudsimulator/blob/main/configs/lab/simulator.yaml).
+Code: [`fraudlab/data/simulator/`](https://github.com/shreyas1504/agentguard/tree/main/fraudlab/data/simulator).
+Configuration: [`configs/lab/simulator.yaml`](https://github.com/shreyas1504/agentguard/blob/main/configs/lab/simulator.yaml).
 
 ## Motivation
 

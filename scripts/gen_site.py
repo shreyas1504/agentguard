@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 from contracts.results import validate_envelope  # noqa: E402
 
 MARKER = "<!-- results-page (rendered by scripts/gen_site.py at build time) -->"
-REPO = "https://github.com/shreyas1504/fraudsimulator"
+REPO = "https://github.com/shreyas1504/agentguard"
 
 
 def envelopes(root: Path) -> list[tuple[str, dict[str, Any]]]:

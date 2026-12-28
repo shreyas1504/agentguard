@@ -1,7 +1,7 @@
 # Lab notebook
 
 Dated entries, dead ends included. They are condensed from the workers' notebooks under
-[`.agents/handoff/drafts/`](https://github.com/shreyas1504/fraudsimulator/tree/main/.agents/handoff/drafts). Each date
+[`.agents/handoff/drafts/`](https://github.com/shreyas1504/agentguard/tree/main/.agents/handoff/drafts). Each date
 is the day the work merged. Every number is read from the results file named in the entry.
 
 ## 2026-12-14: M1, leaky vs honest

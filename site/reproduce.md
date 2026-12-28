@@ -4,8 +4,8 @@ Everything runs on a laptop with no keys, tokens or paid services. `make doctor`
 necessary.
 
 ```
-git clone https://github.com/shreyas1504/fraudsimulator.git
-cd fraudsimulator
+git clone https://github.com/shreyas1504/agentguard.git
+cd agentguard
 make setup setup-lab setup-app
 make doctor reproduce        # every experiment from its fixed seed, then the README table
 make app                     # the Streamlit app: Agent Checkout Arena and the lab pages

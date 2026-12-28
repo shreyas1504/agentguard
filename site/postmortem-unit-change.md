@@ -94,8 +94,8 @@ On the clean replay of the whole test period, the same monitor never fired (0 al
 
 ## Supporting data
 
-- Results: [`results/serving/m7_incident.json`](https://github.com/shreyas1504/fraudsimulator/blob/main/results/serving/m7_incident.json),
+- Results: [`results/serving/m7_incident.json`](https://github.com/shreyas1504/agentguard/blob/main/results/serving/m7_incident.json),
   also listed on the [results page](results.md).
-- Code: [`api/incident.py`](https://github.com/shreyas1504/fraudsimulator/blob/main/api/incident.py),
-  [`api/monitor.py`](https://github.com/shreyas1504/fraudsimulator/blob/main/api/monitor.py).
-- Service: [ADR-020](https://github.com/shreyas1504/fraudsimulator/blob/main/docs/decisions/ADR-020-fastapi.md).
+- Code: [`api/incident.py`](https://github.com/shreyas1504/agentguard/blob/main/api/incident.py),
+  [`api/monitor.py`](https://github.com/shreyas1504/agentguard/blob/main/api/monitor.py).
+- Service: [ADR-020](https://github.com/shreyas1504/agentguard/blob/main/docs/decisions/ADR-020-fastapi.md).

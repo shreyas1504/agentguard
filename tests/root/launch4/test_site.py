@@ -12,7 +12,7 @@ import yaml
 from scripts import check_links, gen_readme, gen_site, launch_gate, site_hooks
 
 ROOT = Path(__file__).resolve().parents[3]
-REPO = "https://github.com/shreyas1504/fraudsimulator/blob/main/"
+REPO = "https://github.com/shreyas1504/agentguard/blob/main/"
 
 
 @pytest.fixture(scope="module")
@@ -46,7 +46,7 @@ def test_the_link_check_catches_broken_links_anchors_and_repo_paths(tmp_path):
     (tmp_path / "index.html").write_text(
         '<a href="a/">ok</a><a href="a/#top">ok</a><a href="#">ok</a>'
         '<a href="mailto:x@example.org">ok</a><a href="https://example.org">external</a>'
-        f'<a href="{REPO}README.md">ok</a><a href="/fraudsimulator/a/">ok</a>'
+        f'<a href="{REPO}README.md">ok</a><a href="/agentguard/a/">ok</a>'
         '<a href="missing/">bad</a><a href="a/#nowhere">bad</a>'
         f'<a href="{REPO}no/such/file.md">bad</a><a href="/elsewhere/">bad</a>'
     )
@@ -73,7 +73,7 @@ def test_every_required_page_is_in_the_nav():
     nav = {next(iter(item.values())) for item in cfg["nav"]}
     assert set(launch_gate.SITE_PAGES) <= nav
     assert cfg["docs_dir"] == "site" and cfg["strict"] is True
-    assert check_links.base_path() == "/fraudsimulator/"
+    assert check_links.base_path() == "/agentguard/"
 
 
 def test_site_numbers_are_traced_like_the_readme():
