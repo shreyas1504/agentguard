@@ -238,3 +238,24 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   New: REQ-C-1 (zero median in the online store; FYI for claude-b), D-C-1 Zenodo, D-C-2 video, D-C-3 Pages.
 - Gate attempt 1 failed on my own test (read `env["config"]`; the envelope keeps only `config_hash`), fixed with
   `run_config`. Next: merge, `launch_gate.py --launch 4 --full` in a clean clone, tag v4.0, `scripts/sync_remote.sh`.
+
+## web-frontend
+- The owner asked for a proper React + TypeScript website on Vercel in place of the Streamlit look. `frontend/` is Vite,
+  React, TypeScript, Tailwind (dark fintech theme), Recharts, framer-motion, radix; the same stack as the owner's other
+  projects. Pages: Home, Agent Checkout Arena, fraud lab overview plus leaky vs honest, leaderboard, decision lab (cost
+  sliders, exact cut-offs), queue simulator, results explorer, 404. Streamlit stays in the repo (tests unchanged).
+- Static, $0: `frontend/scripts/bundle-results.mjs` (prebuild) reads results/**/*.json with app/shell/results.py's
+  selection rules into the git-ignored `frontend/public/data/results.json`, plus the PNG figures named in `artifacts`.
+  JSON.parse rounded the three 64-bit split seeds in x3_eval.json; the bundler now quotes integers beyond 2^53 so every
+  digit survives (test_big_integers_keep_every_digit; the bundle-equals-loader test compares against that form).
+- Arena (owner chose precomputed): `scripts/web_arena.py` runs `app/shell/arena.run_scenario` for 3 shoppers x (benign +
+  7 attacks x 5 variants) into `results/web/arena_scenarios.json` (envelope, seed 42, latency left out), plus fraudlab's
+  action thresholds on a cost grid; vitest checks the TypeScript cost port against them and against every recorded
+  expected cost.
+- No result is typed into frontend/src: test_frontend scans it with gen_readme's DECIMAL/PERCENT patterns (only "100%"
+  and "50%" allowed), so opacity steps live in tailwind.config.ts and charts use hex alpha colours.
+- Deploy: root `vercel.json` (install/build in frontend/, output frontend/dist, SPA rewrite, security headers);
+  `make web`, `make web-data`, `make web-verify`; CI job `web` (Node 20). Recharts entrance animation is off, so charts
+  draw immediately (headless screenshots showed empty bars with it on). Creating the Vercel project is the owner's step:
+  D-C-4 (D-12 Streamlit is optional now).
+- Gate PASS on attempt 1 at 3be8424.
