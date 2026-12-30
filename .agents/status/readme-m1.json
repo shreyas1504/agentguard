@@ -3,9 +3,11 @@
   "branch": "agent/cursor/readme-m1",
   "claimed_at": 1798658239.2401931,
   "claims": 1,
+  "done_at": 1798658535.407479,
   "gate_attempts": 0,
+  "gate_sha": "d3e56815de168816e1839972d0fd6f91417a9c59",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "readme-m1",
-  "updated_at": 1798658239.2402072
+  "updated_at": 1798658535.407517
 }
