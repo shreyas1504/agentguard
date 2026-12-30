@@ -106,6 +106,7 @@ def compile_tasks() -> list[dict]:
             "launch3-gate",
             "launch4-gate",
             "web-frontend",
+            "pages-live",
         ]
     )
     for t in spec.T:

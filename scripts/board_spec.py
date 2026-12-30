@@ -1404,3 +1404,27 @@ task(
     reproduce="{python} -m scripts.web_arena --seed 42",
     commands=[["make", "web-verify"]],
 )
+task(
+    id="pages-live",
+    title="GitHub Pages write-up is live: close D-C-3, link it, retire the Streamlit deploy as the main host",
+    owner="cursor",
+    launch=5,
+    depends_on=["web-frontend"],
+    goal="The write-up at https://shreyas1504.github.io/agentguard/ loads (home and results page checked). Close D-C-3 with that URL, link it from README.md, mark D-12 superseded by D-C-4 (Vercel), and make the video script's Arena shot use `make web` (the React site). D-C-1, D-C-2, D-C-4 and D-9 stay open: they need the owner.",
+    files=[
+        "README.md",
+        "site/index.md",
+        "docs/launch/video-script.md",
+        "tests/root/launch4/test_launch4_gate.py",
+        "scripts/board_spec.py",
+        "scripts/build_board.py",
+    ],
+    acceptance=[
+        "D-C-3 is closed with the live URL and a date; D-C-1, D-C-2, D-C-4 and D-9 are still open.",
+        "README.md links https://shreyas1504.github.io/agentguard/ and types no result number (gen_readme --check passes).",
+        "D-12 says it is superseded by D-C-4 and that no Streamlit host is deployed.",
+        "The video script's Arena shot says `make web`, not the Streamlit app; every number in it still traces to its results files.",
+    ],
+    gate_tests=["tests/root/pages_live"],
+    min_tests=4,
+)

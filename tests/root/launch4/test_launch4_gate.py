@@ -57,7 +57,13 @@ def entry(text: str, title_word: str) -> str:
 def test_zenodo_video_and_pages_are_logged_as_owner_steps_with_exact_steps():
     for word in ("Zenodo", "video", "GitHub Pages"):
         block = entry(decisions(), word)
-        assert "status: open" in block.splitlines()[0]
+        head = block.splitlines()[0]
+        if word == "GitHub Pages" and "status: closed" in head:
+            # pages-live: closed only once the owner turned it on, with the live URL and the date checked
+            assert "https://shreyas1504.github.io/agentguard/" in head
+            assert re.search(r"\d{4}-\d{2}-\d{2}", head)
+        else:
+            assert "status: open" in head
         assert "1. " in block and "2. " in block and "did not attempt" in block
 
 

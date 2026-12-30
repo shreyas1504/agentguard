@@ -14,7 +14,8 @@ AgentGuard, an open-source firewall that sits between the agent and the payment.
 
 ## 0:20 to 1:00. The demo
 
-[Screen: the Agent Checkout Arena page. Run a benign session, then a prompt-injection session.]
+[Screen: the Agent Checkout Arena on the React website, run locally with `make web`. Run a benign session, then a
+prompt-injection session.]
 
 Each payment goes through four layers: a signature check on what the user authorised, rules, an intent check that
 compares the cart with what the user asked for, and a behavioural model. A cost policy then decides approve, ask the

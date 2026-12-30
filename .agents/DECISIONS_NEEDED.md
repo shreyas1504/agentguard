@@ -94,7 +94,10 @@ Q=1000) misses at 0.240; 4 (retraining) misses (reduction 0.034, PR-AUC loss 0.0
 Options: 1. accept n = 267 as the reported deviation (no rerun); 2. amend the pre-registration to a longer simulation
 for M6 only (the model would no longer be the exact M3 winner fit), then I rerun.
 
-## D-12 Deploy the Streamlit app to a free host  (from: cursor, status: open)
+## D-12 Deploy the Streamlit app to a free host  (from: cursor, status: superseded by D-C-4, the React site on Vercel, 2026-12-30)
+Superseded: the React website (D-C-4, Vercel) is the main deployment, and no Streamlit host is deployed. The Streamlit app
+stays in the repository as a second front end (`make app`). Reopen this entry only if you still want it hosted too; the
+steps below still work.
 The app is ready to deploy with no upload, no secrets and no backend (m7-app): `docs/deploy.md` has the steps for
 Streamlit Community Cloud (main file `app/Home.py`, installs `app/requirements.txt`) and for a Hugging Face Docker
 Space (`app/Dockerfile`, port 7860). Creating the hosted app needs your account, so I cannot do it.
@@ -124,7 +127,10 @@ Owner step: it needs your voice, your screen and your account, and I did not att
    repository URL in the description.
 4. Put the URL in this entry. I will link it from `README.md` and `site/index.md`.
 
-## D-C-3 Turn on GitHub Pages for the write-up  (from: cursor, status: open)
+## D-C-3 Turn on GitHub Pages for the write-up  (from: cursor, status: closed: live at https://shreyas1504.github.io/agentguard/; owner turned it on, checked by cursor 2026-12-30)
+Done. `PAGES_ENABLED` is `true`, the "pages" workflow deploys on every push to main, and on 2026-12-30 the home page and
+the results page (`/results/`) both returned 200. README.md links the site (pages-live). The steps below are kept for
+the record.
 Owner step: it changes repository settings, and I did not attempt it. `.github/workflows/pages.yml` builds `site/` on
 every push to main and checks its links, but it deploys only when the repository variable `PAGES_ENABLED` is `true`,
 so main stays green until then.

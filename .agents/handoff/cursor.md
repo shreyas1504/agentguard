@@ -259,3 +259,12 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   draw immediately (headless screenshots showed empty bars with it on). Creating the Vercel project is the owner's step:
   D-C-4 (D-12 Streamlit is optional now).
 - Gate PASS on attempt 1 at 3be8424.
+
+## pages-live
+- Done: https://shreyas1504.github.io/agentguard/ is live (home and `/results/` returned 200 on 2026-12-30; `PAGES_ENABLED` true). D-C-3 is closed with that URL and the date. README.md links it next to the website bullet. D-12 is marked superseded by D-C-4, with no Streamlit host deployed; it can be reopened if the owner still wants one. The video script's Arena shot now says the React site via `make web`.
+- Not changed: site/index.md, because it is the home page of that same site, so a link to itself adds nothing. mkdocs.yml already sets `site_url` to that URL (a test checks the two agree).
+- Test change: `test_zenodo_video_and_pages_are_logged_as_owner_steps_with_exact_steps` (launch4) required the Pages entry to be open. It now accepts closed only with the live URL and a date. Zenodo and the video must still be open with exact steps.
+- Housekeeping: three stale merge_queue watchers stopped (started Dec 15 and Dec 23, without `--integrator-board`). One is left: PID 83904, `--integrator-board`, started after the last change to scripts/merge_queue.py.
+- Still waiting on the owner: D-C-1 Zenodo DOI, D-C-2 video, D-C-4 Vercel project, D-9 AgentPay-Bench publish.
+- Noticed, not in scope: README's "Why my first fraud model lied" still says the numbers will appear once M1 has run. M1 has run (results/lab/m1_leaky_vs_honest.json), so a later task could fill it from that file.
+- Next: none on the board.
