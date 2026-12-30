@@ -268,3 +268,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - Still waiting on the owner: D-C-1 Zenodo DOI, D-C-2 video, D-C-4 Vercel project, D-9 AgentPay-Bench publish.
 - Noticed, not in scope: README's "Why my first fraud model lied" still says the numbers will appear once M1 has run. M1 has run (results/lab/m1_leaky_vs_honest.json), so a later task could fill it from that file.
 - Next: none on the board.
+
+## readme-m1
+- Done: README's "Why my first fraud model lied" now shows M1 on the simulated stand-in and on ULB: leaky, honest and inflation PR-AUC with CIs (rendered with gen_readme's format_metric from the two results files), the ablation's main steps, the one surprise (scoring held-out rows raised simulated PR-AUC), and the criteria outcome (all met). It links both results files and the pre-registration. The placeholder is gone.
+- Tests: tests/root/readme_m1 checks each quoted value against the files as rendered, the links, the criteria outcome, and gen_readme --check.
+- Next: none on the board.

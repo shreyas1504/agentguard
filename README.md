@@ -49,9 +49,27 @@ simulation the ordering matters little until the queue is clearly overloaded
 ## Why my first fraud model lied
 
 The project started as a small Streamlit fraud demo (kept in [`legacy/`](legacy/)). Its model was
-scored on its own training rows and the "rule-based" mode copied the label column. The lab
-rebuilds it honestly and measures how much each mistake inflated the result.
-(Numbers will appear here from `results/lab/` once experiment M1 has run.)
+scored on its own training rows and the "rule-based" mode copied the label column. Experiment M1
+keeps that code as the "leaky" pipeline, builds an honest one beside it, and removes the mistakes
+one at a time in a pre-registered order
+([`docs/preregistration/m1-leaky-vs-honest.md`](docs/preregistration/m1-leaky-vs-honest.md)).
+
+| Data | Leaky PR-AUC | Honest PR-AUC [95% CI] | Inflation, leaky minus honest [95% CI] |
+|---|---|---|---|
+| Simulated stand-in with the ULB layout (simulated) | 1.0000 [1.0000, 1.0000] | 0.2916 [0.2131, 0.4077] | 0.7084 [0.5917, 0.7800] |
+| ULB credit-card data (public_third_party) | 1.0000 [1.0000, 1.0000] | 0.7438 [0.6352, 0.8584] | 0.2562 [0.1374, 0.3636] |
+
+- Copying the label column was most of the lie: removing it alone took 0.6108 off the simulated
+  score and 0.2505 off the ULB score. Each other fix (scoring held-out rows only, fitting the
+  scaler on training rows, choosing the threshold on validation) moved PR-AUC by at most 0.0511.
+- One step went the other way from what was expected: on the simulated data, scoring only
+  held-out rows raised PR-AUC, from 0.3892 to 0.4231.
+- The time-ordered split lowered the simulated score from 0.4270 to 0.2916, but that size comes
+  from fraud-tactic drift built into the stand-in, a modelling assumption. On ULB the same split
+  raised it, from 0.7116 to 0.7438.
+- Both runs met every pre-registered criterion. Sources:
+  [`results/lab/m1_leaky_vs_honest.json`](results/lab/m1_leaky_vs_honest.json) and
+  [`results/lab/m1_leaky_vs_honest_ulb.json`](results/lab/m1_leaky_vs_honest_ulb.json).
 
 ## 5-minute quick start
 

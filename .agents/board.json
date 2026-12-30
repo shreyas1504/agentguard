@@ -2894,6 +2894,49 @@
       }
     },
     {
+      "id": "readme-m1",
+      "title": "README: fill 'Why my first fraud model lied' from the M1 results",
+      "owner": "cursor",
+      "launch": 5,
+      "depends_on": [
+        "pages-live"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Replace the README placeholder ('Numbers will appear here once experiment M1 has run') with the M1 result on the simulated stand-in and on ULB: leaky, honest and inflation PR-AUC with CIs, the main ablation steps, and the pre-registered criteria outcome, every number read from results/lab/m1_leaky_vs_honest.json and results/lab/m1_leaky_vs_honest_ulb.json.",
+      "files": [
+        "README.md",
+        "scripts/board_spec.py",
+        "scripts/build_board.py"
+      ],
+      "acceptance": [
+        "The placeholder line is gone.",
+        "Leaky, honest and inflation PR-AUC with CIs for both datasets appear exactly as format_metric renders them from the two results files, with their data kinds.",
+        "Both results files and the M1 pre-registration are linked; the criteria outcome stated matches the files.",
+        "gen_readme --check passes (no untraceable number)."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [],
+      "priority": 37,
+      "gate": {
+        "tests": [
+          "tests/root/readme_m1"
+        ],
+        "min_tests": 4,
+        "lint": [
+          "scripts",
+          "contracts",
+          "app",
+          "api",
+          "tests/root"
+        ],
+        "regression": [
+          "tests/root"
+        ]
+      }
+    },
+    {
       "id": "prereg-m1-leaky-vs-honest",
       "title": "Pre-register m1-leaky-vs-honest",
       "owner": "cursor",
