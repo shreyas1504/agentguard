@@ -3,9 +3,11 @@
   "branch": "agent/cursor/pages-live",
   "claimed_at": 1798653109.911629,
   "claims": 1,
+  "done_at": 1798653464.3669,
   "gate_attempts": 0,
+  "gate_sha": "75dfd1c3d75728c221dc4adab82e7e6a17524db3",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "pages-live",
-  "updated_at": 1798653109.91167
+  "updated_at": 1798653464.366944
 }
