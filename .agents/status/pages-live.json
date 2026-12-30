@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/pages-live",
+  "claimed_at": 1798653109.911629,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "pages-live",
+  "updated_at": 1798653109.91167
+}
